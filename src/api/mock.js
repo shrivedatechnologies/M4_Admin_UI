@@ -18,7 +18,7 @@ const find = id => db.find(c => c.id === Number(id))
 const wait = v => new Promise(r => setTimeout(() => r(structuredClone(v)), 250))
 export const mock = {
   login: async ({ mobile, password }) => {
-    if (mobile !== '9000000002' || password !== 'demo123') throw new Error('Use the admin demo login: 9000000002 / demo123')
+    if (mobile !== import.meta.env.VITE_ADMIN_MOBILE || password !== import.meta.env.VITE_ADMIN_PASSWORD) throw new Error('Wrong mobile number or password')
     return wait({ token: 'mock-token', user: { id: 2, name: 'Admin', role: 'admin' } })
   },
   stats: async () => { const all = db.map(view), n = s => all.filter(c => c.status === s).length
