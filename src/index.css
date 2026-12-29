@@ -1,0 +1,37 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap");
+@import "tailwindcss";
+@theme { --font-sans:"Noto Sans","Noto Sans Devanagari",system-ui,sans-serif; --color-navy:#1b2432; --color-gov:#0b3672; --color-brand:#1556a6; --color-cyan:#f28c18; --color-page:#e8f1fc; --color-saffron:#ff9933; --color-india:#138808; --color-tint:#dbe8f8; }
+body { @apply bg-page text-navy antialiased; }
+.card { @apply rounded-2xl border border-gov/15 bg-[#f7faff] p-4 shadow-sm; transition:border-color .2s, box-shadow .2s, background-color .2s, transform .2s; }
+button.card:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgb(11 54 114 / .12); }
+.btn { transition:filter .2s, transform .15s, opacity .2s; @apply min-h-11 cursor-pointer rounded-xl bg-brand px-4 py-2 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-40; }
+.btn:not(:disabled):hover { filter:brightness(.9); }
+.field { transition:border-color .2s, box-shadow .2s; @apply w-full rounded-xl border border-gov/30 bg-white px-3 py-2; }
+:focus-visible { outline:3px solid var(--color-cyan); outline-offset:2px; }
+.tricolour { height:5px; background:linear-gradient(90deg,var(--color-saffron) 33.3%,#fff 33.3% 66.6%,var(--color-india) 66.6%); }
+.skeleton { @apply rounded-md bg-navy/10; animation:pulse 1.2s ease-in-out infinite; }
+th,td { @apply border-b border-gov/10 px-3 py-3 text-left align-top; }
+th { @apply bg-gov text-sm font-semibold text-white; }
+tbody tr:nth-child(even) { background:#edf4fd; }
+h1 { border-left:5px solid var(--color-cyan); padding-left:.75rem; }
+html[data-contrast] { --color-navy:#1b2432; --color-gov:#0b3672; --color-brand:#1556a6; --color-cyan:#f28c18; --color-page:#e8f1fc; }
+html[data-contrast] [class*="text-navy/"] { color:#000; }
+html[data-contrast] .card, html[data-contrast] td { border-color:#000; }
+@media (prefers-reduced-motion:reduce) { *,*::before { animation:none!important; transition:none!important; } }
+html[data-contrast] .bg-brand, html[data-contrast] th { background:#000; }
+.btn:not(:disabled):active { transform:scale(.97); }
+.field:hover { border-color:var(--color-brand); }
+a, nav button, header button { transition:background-color .2s, color .2s; }
+tbody tr { transition:background-color .15s; }
+tbody tr:hover, tbody tr:nth-child(even):hover { background:var(--color-tint); }
+main > * { animation:rise .35s ease-out backwards; }
+.rise { animation:rise .4s ease-out backwards; }
+.grow-y { animation:grow-y .6s ease-out backwards; }
+.shake { animation:shake .35s ease-in-out; }
+.pop { animation:pop .3s ease-out backwards; }
+.stamp { animation:stamp .4s .3s cubic-bezier(.2,1.4,.4,1) backwards; }
+@keyframes rise { from { opacity:0; translate:0 8px; } }
+@keyframes grow-y { from { clip-path:inset(0 0 100% -1rem); } to { clip-path:inset(0 0 0 -1rem); } }
+@keyframes shake { 25% { translate:-6px 0; } 75% { translate:6px 0; } }
+@keyframes pop { from { opacity:0; scale:.92; } }
+@keyframes stamp { from { opacity:0; scale:2; } }
